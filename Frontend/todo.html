@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lofi Studio To-Do List - Manage your tasks">
+  <title>To-Do List - Lofi Studio</title>
+  <link rel="stylesheet" href="todo.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #000;
+    }
+
+    /* ============================================
+       ENHANCED AESTHETIC NAVIGATION BAR
+       ============================================ */
+    .navbar {
+      background: linear-gradient(
+        135deg,
+        rgba(10, 10, 30, 0.85) 0%,
+        rgba(20, 20, 50, 0.75) 50%,
+        rgba(15, 15, 40, 0.85) 100%
+      );
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      color: #fff;
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      min-height: 90px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .navbar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(100, 200, 255, 0.6) 20%,
+        rgba(150, 100, 255, 0.6) 50%,
+        rgba(100, 200, 255, 0.6) 80%,
+        transparent 100%
+      );
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .navbar-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+      padding: 0 20px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .navbar-menu {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .nav-contact {
+      margin-left: auto;
+    }
+
+    .navbar-link {
+      position: relative;
+      font-size: 1.1rem;
+      z-index: 2;
+      text-align: center;
+      font-family: "Arial Black", sans-serif;
+      color: rgba(200, 200, 220, 0.85);
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 12px 20px;
+      display: inline-block;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .navbar-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(100, 150, 255, 0.15),
+        rgba(150, 100, 255, 0.15)
+      );
+      border-radius: 12px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+
+    .navbar-link:hover::before,
+    .navbar-link:focus::before {
+      opacity: 1;
+    }
+
+    .navbar-link:hover,
+    .navbar-link:focus {
+      color: #fff;
+      outline: none;
+      text-shadow: 0 0 20px rgba(150, 150, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .navbar-link::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        rgba(100, 200, 255, 0.8),
+        rgba(150, 100, 255, 0.8),
+        rgba(255, 100, 200, 0.8)
+      );
+      box-shadow: 0 0 10px rgba(150, 150, 255, 0.6);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 2px;
+    }
+
+    .navbar-link:hover::after,
+    .navbar-link:focus::after {
+      width: 80%;
+      left: 10%;
+    }
+
+    .navbar-link[aria-current="page"] {
+      color: #fff;
+      text-shadow: 0 0 15px rgba(150, 150, 255, 0.5);
+    }
+
+    .navbar-link[aria-current="page"]::before {
+      opacity: 1;
+    }
+
+    .navbar-link[aria-current="page"]::after {
+      width: 80%;
+      left: 10%;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      border: 2px solid transparent;
+      color: #fff;
+      text-decoration: none;
+      font-family: "Arial Black", sans-serif;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #1a1a3e, #2d2d5f);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+      box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .contact-btn::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(
+        135deg,
+        rgba(100, 200, 255, 0.6),
+        rgba(150, 100, 255, 0.6),
+        rgba(255, 100, 200, 0.6)
+      );
+      border-radius: 50px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+      animation: rotateBorder 3s linear infinite;
+    }
+
+    @keyframes rotateBorder {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .contact-btn:hover::before,
+    .contact-btn:focus::before {
+      opacity: 1;
+    }
+
+    .contact-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
+      transition: left 0.5s ease;
+    }
+
+    .contact-btn:hover::after {
+      left: 100%;
+    }
+
+    .contact-divider {
+      width: 2px;
+      height: 28px;
+      background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent
+      );
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .contact-arrow {
+      font-size: 1.4rem;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+    }
+
+    .contact-btn:hover,
+    .contact-btn:focus {
+      background: linear-gradient(135deg, #252550, #3a3a70);
+      transform: translateY(-3px);
+      box-shadow: 
+        0 8px 25px rgba(100, 100, 255, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .contact-btn:hover .contact-arrow,
+    .contact-btn:focus .contact-arrow {
+      transform: translateX(8px) scale(1.1);
+    }
+
+    .contact-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bg-video-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1200px) {
+      .navbar-menu {
+        gap: 35px;
+      }
+
+      .navbar-link {
+        font-size: 0.85rem;
+        padding: 10px 16px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 12px 20px;
+        min-height: auto;
+      }
+
+      .navbar-menu {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .navbar-link {
+        font-size: 0.8rem;
+        padding: 8px 14px;
+      }
+
+      .contact-btn {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 12px 15px;
+      }
+
+      .navbar-container {
+        padding: 0 10px;
+      }
+
+      .navbar-menu {
+        gap: 15px;
+      }
+
+      .navbar-link {
+        font-size: 0.75rem;
+        padding: 8px 12px;
+        letter-spacing: 1px;
+      }
+
+      .contact-btn {
+        padding: 8px 16px;
+        gap: 12px;
+      }
+
+      .contact-arrow {
+        font-size: 1.2rem;
+      }
+
+      .contact-divider {
+        height: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar-menu {
+        gap: 10px;
+      }
+
+      .navbar-link {
+        font-size: 0.7rem;
+        padding: 6px 10px;
+      }
+
+      .contact-btn {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        gap: 10px;
+      }
+
+      .contact-arrow {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <div class="bg-video-wrapper" aria-hidden="true">
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="https://www.shutterstock.com/shutterstock/videos/3572011853/preview/stock-footage-this-stock-motion-video-shows-a-synthwave-style-background-of-landscape-with-palm-trees-and-endless.webm" type="video/webm">
+    </video>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <ul class="navbar-menu">
+        <li><a class="navbar-link" href="index.html">HOME</a></li>
+        <li><a class="navbar-link" href="studio.html">STUDIO</a></li>
+        <li><a class="navbar-link" href="notes.html">NOTES</a></li>
+        <li><a class="navbar-link" href="todo.html" aria-current="page">TO-DO</a></li>
+        <li class="nav-contact">
+          <a class="contact-btn" href="contact.html">
+            <span class="contact-text">CONTACT</span>
+            <span class="contact-divider"></span>
+            <span class="contact-arrow">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <h1 id="main-heading">Todo List</h1>
+
+    <div class="grid-container">
+      <input type="text" placeholder="Enter ToDo here..." id="enter" aria-label="Todo task">
+      <input id="todo-date" type="date" aria-label="Due date">
+      <button id="add" onclick="addTodo()">Add</button>
+    </div>
+
+    <div class="todo-container" role="list" aria-label="Todo items"></div>
+  </main>
+
+  <script src="todo.js"></script>
+</body>
+</html>

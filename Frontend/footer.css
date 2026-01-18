@@ -1,0 +1,261 @@
+/* ============================================
+   GLOBAL RESETS FOR FOOTER
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ============================================
+   FOOTER CONTAINER
+   ============================================ */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 40px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 60px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   FOOTER LEFT SECTION
+   ============================================ */
+.footer-left {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-left .logo {
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+  margin-bottom: 25px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.footer-left .logo span {
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+/* Footer Links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin: 14px 0;
+}
+
+.footer-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+  padding: 5px 0;
+}
+
+.footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #fff;
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+  color: #fff;
+  outline: none;
+}
+
+.footer-links a:hover::after,
+.footer-links a:focus::after {
+  width: 100%;
+}
+
+/* ============================================
+   FOOTER RIGHT SECTION - SOCIAL CARDS
+   ============================================ */
+.footer-socials {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.social-card {
+  width: 130px;
+  height: 130px;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  color: #fff;
+  outline: none;
+}
+
+.social-card:hover,
+.social-card:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.social-card i {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.social-card:hover i {
+  transform: scale(1.1);
+}
+
+.social-card span {
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+/* Active/Zoom Effect */
+.social-card.active {
+  background: #fff;
+  color: #000;
+  transform: scale(1.15);
+  border-color: #fff;
+  box-shadow: 0 15px 35px rgba(255, 255, 255, 0.3);
+}
+
+.social-card.active i {
+  transform: scale(1.2);
+}
+
+/* ============================================
+   COPYRIGHT SECTION
+   ============================================ */
+.copyright {
+  text-align: center;
+  color: #aaa;
+  padding: 25px 20px;
+  font-size: 0.9rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1024px) {
+  .footer {
+    padding: 50px 30px;
+  }
+
+  .footer-socials {
+    gap: 15px;
+  }
+
+  .social-card {
+    width: 115px;
+    height: 115px;
+  }
+
+  .social-card i {
+    font-size: 2rem;
+  }
+
+  .social-card span {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+    gap: 30px;
+  }
+
+  .footer-left {
+    width: 100%;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-socials {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .social-card {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 30px 15px;
+  }
+
+  .footer-left .logo {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .footer-links a {
+    font-size: 0.95rem;
+  }
+
+  .footer-socials {
+    gap: 12px;
+  }
+
+  .social-card {
+    width: 95px;
+    height: 95px;
+  }
+
+  .social-card i {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+
+  .social-card span {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  .copyright {
+    font-size: 0.85rem;
+    padding: 20px 15px;
+  }
+}

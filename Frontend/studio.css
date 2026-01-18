@@ -1,0 +1,554 @@
+/* ============================================
+   GLOBAL & RESETS
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   NAVIGATION BAR
+   ============================================ */
+.navbar {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 30, 0.85) 0%,
+    rgba(20, 20, 50, 0.75) 50%,
+    rgba(15, 15, 40, 0.85) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: #fff;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  min-height: 90px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(100, 200, 255, 0.6) 20%,
+    rgba(150, 100, 255, 0.6) 50%,
+    rgba(100, 200, 255, 0.6) 80%,
+    transparent 100%
+  );
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  padding: 0 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 50px;
+  align-items: center;
+}
+
+.nav-contact {
+  margin-left: auto;
+}
+
+.navbar-link {
+  position: relative;
+  font-size: 1.1rem;
+  z-index: 2;
+  text-align: center;
+  font-family: "Arial Black", sans-serif;
+  color: rgba(200, 200, 220, 0.85);
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 12px 20px;
+  display: inline-block;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.navbar-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(100, 150, 255, 0.15),
+    rgba(150, 100, 255, 0.15)
+  );
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.navbar-link:hover::before,
+.navbar-link:focus::before {
+  opacity: 1;
+}
+
+.navbar-link:hover,
+.navbar-link:focus {
+  color: #fff;
+  outline: none;
+  text-shadow: 0 0 20px rgba(150, 150, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(100, 200, 255, 0.8),
+    rgba(150, 100, 255, 0.8),
+    rgba(255, 100, 200, 0.8)
+  );
+  box-shadow: 0 0 10px rgba(150, 150, 255, 0.6);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+}
+
+.navbar-link:hover::after,
+.navbar-link:focus::after {
+  width: 80%;
+  left: 10%;
+}
+
+.navbar-link[aria-current="page"] {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(150, 150, 255, 0.5);
+}
+
+.navbar-link[aria-current="page"]::before {
+  opacity: 1;
+}
+
+.navbar-link[aria-current="page"]::after {
+  width: 80%;
+  left: 10%;
+}
+
+/* Contact Button */
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  color: #fff;
+  text-decoration: none;
+  font-family: "Arial Black", sans-serif;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #1a1a3e, #2d2d5f);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.contact-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    135deg,
+    rgba(100, 200, 255, 0.6),
+    rgba(150, 100, 255, 0.6),
+    rgba(255, 100, 200, 0.6)
+  );
+  border-radius: 50px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  animation: rotateBorder 3s linear infinite;
+}
+
+@keyframes rotateBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.contact-btn:hover::before,
+.contact-btn:focus::before {
+  opacity: 1;
+}
+
+.contact-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.contact-btn:hover::after {
+  left: 100%;
+}
+
+.contact-divider {
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.contact-arrow {
+  font-size: 1.4rem;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+}
+
+.contact-btn:hover,
+.contact-btn:focus {
+  background: linear-gradient(135deg, #252550, #3a3a70);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 25px rgba(100, 100, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.contact-btn:hover .contact-arrow,
+.contact-btn:focus .contact-arrow {
+  transform: translateX(8px) scale(1.1);
+}
+
+.contact-btn:active {
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   BACKGROUND VIDEO
+   ============================================ */
+.main-bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  filter: blur(8px);
+  -webkit-filter: blur(8px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================
+   MAIN HEADING
+   ============================================ */
+.main-heading {
+  text-align: center;
+  color: #fff;
+  margin: 40px 0 30px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  text-transform: uppercase;
+}
+
+/* ============================================
+   STUDIO GRID
+   ============================================ */
+.studio-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ============================================
+   VIDEO BOX
+   ============================================ */
+.box {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.box:hover,
+.box:focus {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  outline: none;
+}
+
+.box:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 3px;
+}
+
+/* Video inside box */
+.box .bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.box:hover .bg-video {
+  transform: scale(1.1);
+}
+
+/* Content overlay */
+.content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 25px;
+  color: #fff;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    transparent 100%
+  );
+}
+
+.content h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  margin: 0;
+  text-align: center;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+.box:hover .content h2 {
+  transform: translateY(-5px);
+}
+
+/* ============================================
+   OVERLAY VIDEO PLAYER
+   ============================================ */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+/* Player container */
+.player {
+  width: 90%;
+  max-width: 1000px;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.player video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Player controls */
+.player-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.player-controls button {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.player-controls button:hover,
+.player-controls button:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1024px) {
+  .studio-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar-menu {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .navbar-link {
+    font-size: 1.2rem;
+  }
+
+  .main-heading {
+    margin: 30px 0 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 15px 10px;
+  }
+
+  .navbar-container {
+    padding: 0 15px;
+  }
+
+  .studio-container {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 20px;
+  }
+
+  .box {
+    height: 280px;
+  }
+
+  .player {
+    width: 95%;
+  }
+
+  .player-controls {
+    top: 10px;
+    right: 10px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .player-controls button {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-link {
+    font-size: 1rem;
+  }
+
+  .contact-btn {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    gap: 10px;
+  }
+
+  .main-heading {
+    font-size: 1.8rem;
+    margin: 20px 0 15px;
+  }
+
+  .box {
+    height: 250px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .content h2 {
+    font-size: 1.2rem;
+  }
+}

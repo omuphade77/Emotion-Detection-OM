@@ -1,0 +1,204 @@
+/* ============================================
+   GLOBAL RESETS
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+/* ============================================
+   MAIN POLICY CONTAINER
+   ============================================ */
+.policy-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+/* ============================================
+   HEADINGS
+   ============================================ */
+.policy-container h1 {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 900;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.policy-container h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 50px 0 20px;
+  font-weight: 700;
+  color: #fff;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 10px;
+}
+
+/* ============================================
+   PARAGRAPHS & TEXT
+   ============================================ */
+.policy-container p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #e0e0e0;
+  margin-bottom: 18px;
+}
+
+.updated {
+  font-size: 0.9rem;
+  color: #b5b5b5;
+  margin-bottom: 35px;
+  font-style: italic;
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+.policy-container section {
+  margin-bottom: 40px;
+}
+
+/* ============================================
+   LISTS
+   ============================================ */
+.policy-container ul {
+  margin-left: 25px;
+  margin-bottom: 20px;
+  padding-left: 0;
+}
+
+.policy-container li {
+  margin-bottom: 12px;
+  line-height: 1.7;
+  color: #ddd;
+  position: relative;
+  padding-left: 10px;
+}
+
+.policy-container li::marker {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============================================
+   INFO BLOCKS
+   ============================================ */
+.info-block {
+  margin: 20px 0;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-left: 4px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.info-block p {
+  margin-bottom: 10px;
+  color: #f0f0f0;
+}
+
+.info-block p:last-child {
+  margin-bottom: 0;
+}
+
+.info-block strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ============================================
+   LINKS
+   ============================================ */
+.policy-container a {
+  color: #4db8ff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.policy-container a:hover,
+.policy-container a:focus {
+  color: #80d0ff;
+  border-bottom-color: #80d0ff;
+}
+
+/* ============================================
+   STRONG/BOLD TEXT
+   ============================================ */
+.policy-container strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+  .policy-container {
+    padding: 60px 25px;
+  }
+
+  .policy-container h1 {
+    font-size: 2.5rem;
+  }
+
+  .policy-container h2 {
+    font-size: 1.8rem;
+    margin: 40px 0 15px;
+  }
+
+  .policy-container ul {
+    margin-left: 20px;
+  }
+
+  .info-block {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .policy-container {
+    padding: 40px 20px;
+  }
+
+  .policy-container h1 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .policy-container h2 {
+    font-size: 1.5rem;
+    margin: 35px 0 12px;
+  }
+
+  .policy-container p {
+    font-size: 0.95rem;
+  }
+
+  .updated {
+    font-size: 0.85rem;
+  }
+
+  .policy-container ul {
+    margin-left: 15px;
+  }
+
+  .policy-container li {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+
+  .info-block {
+    padding: 15px;
+    margin: 15px 0;
+  }
+}

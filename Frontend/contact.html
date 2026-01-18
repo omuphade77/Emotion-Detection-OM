@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Lofi Studio - Get in touch with us">
+  <title>Contact Us - Lofi Studio</title>
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <ul class="navbar-menu">
+        <li><a class="navbar-link" href="index.html">HOME</a></li>
+        <li><a class="navbar-link" href="studio.html">STUDIO</a></li>
+        <li><a class="navbar-link" href="notes.html">NOTES</a></li>
+        <li><a class="navbar-link" href="todo.html">TO-DO</a></li>
+        <li class="nav-contact">
+          <a class="contact-btn" href="contact.html" aria-current="page">
+            <span class="contact-text">CONTACT</span>
+            <span class="contact-divider"></span>
+            <span class="contact-arrow">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+   
+  <!-- Background Video -->
+  <div class="bg-video-wrapper" aria-hidden="true">
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="https://www.shutterstock.com/shutterstock/videos/3572011853/preview/stock-footage-this-stock-motion-video-shows-a-synthwave-style-background-of-landscape-with-palm-trees-and-endless.webm" type="video/webm">
+    </video>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="contact-card">
+
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h1>Let's talk!</h1>
+
+        <form aria-label="Contact form">
+          <div class="row">
+            <div class="field">
+              <label for="lastName">LAST NAME *</label>
+              <input type="text" id="lastName" placeholder="Your last name" required aria-required="true">
+            </div>
+            <div class="field">
+              <label for="firstName">FIRST NAME *</label>
+              <input type="text" id="firstName" placeholder="Your first name" required aria-required="true">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">EMAIL *</label>
+            <input type="email" id="email" placeholder="example@email.com" required aria-required="true">
+          </div>
+
+          <div class="field">
+            <label for="subject">SUBJECT *</label>
+            <input type="text" id="subject" placeholder="Subject" required aria-required="true">
+          </div>
+
+          <div class="field">
+            <label for="message">MESSAGE *</label>
+            <textarea id="message" placeholder="Your message" required aria-required="true"></textarea>
+          </div>
+
+          <button type="button" class="send-btn">
+            SEND MESSAGE <span>→</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Image -->
+      <div class="contact-image">
+        <img src="https://lofigirl.com/_next/image?url=%2Fassets%2Fimages%2Fcontact.webp&w=3840&q=75" alt="Lofi Girl illustration" loading="lazy">
+      </div>
+
+    </div>
+  </section>
+
+  <script src="contact.js"></script>
+</body>
+</html>

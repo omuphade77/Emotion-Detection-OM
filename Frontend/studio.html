@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lofi Studio Gallery - Explore our creative video collection">
+  <title>Studio - Lofi Studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <ul class="navbar-menu">
+        <li><a class="navbar-link" href="index.html">HOME</a></li>
+        <li><a class="navbar-link" href="studio.html" aria-current="page">STUDIO</a></li>
+        <li><a class="navbar-link" href="notes.html">NOTES</a></li>
+        <li><a class="navbar-link" href="todo.html">TO-DO</a></li>
+        <li class="nav-contact">
+          <a class="contact-btn" href="contact.html">
+            <span class="contact-text">CONTACT</span>
+            <span class="contact-divider"></span>
+            <span class="contact-arrow">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline class="main-bg-video" aria-hidden="true">
+    <source src="https://www.shutterstock.com/shutterstock/videos/3572011853/preview/stock-footage-this-stock-motion-video-shows-a-synthwave-style-background-of-landscape-with-palm-trees-and-endless.webm" type="video/webm">
+  </video>
+
+  <!-- Studio Grid -->
+  <main>
+    <h1 class="main-heading">Studio Gallery</h1>
+    
+    <div class="studio-container">
+
+      <!-- Box 1 -->
+      <article class="box" onclick="openPlayer(this)" 
+        data-video="https://www.shutterstock.com/shutterstock/videos/3809183253/preview/stock-footage-girl-listening-to-music-in-wireless-headphones-while-sitting-near-the-window-in-the-rainy-season.webm"
+        tabindex="0"
+        role="button"
+        aria-label="Play video - Girl listening to music">
+        <video autoplay muted loop playsinline class="bg-video" aria-hidden="true">
+          <source src="https://www.shutterstock.com/shutterstock/videos/3809183253/preview/stock-footage-girl-listening-to-music-in-wireless-headphones-while-sitting-near-the-window-in-the-rainy-season.webm">
+        </video>
+        <div class="content">
+          <h2>Rainy Day Vibes</h2>
+        </div>
+      </article>
+
+      <!-- Box 2 -->
+      <article class="box" onclick="openPlayer(this)"
+        data-video="https://www.shutterstock.com/shutterstock/videos/3572061705/preview/stock-footage-this-stock-motion-video-shows-a-synthwave-style-background-of-landscape-with-palm-trees-and-riding.webm"
+        tabindex="0"
+        role="button"
+        aria-label="Play video - Synthwave landscape">
+        <video autoplay muted loop playsinline class="bg-video" aria-hidden="true">
+          <source src="https://www.shutterstock.com/shutterstock/videos/3572061705/preview/stock-footage-this-stock-motion-video-shows-a-synthwave-style-background-of-landscape-with-palm-trees-and-riding.webm">
+        </video>
+        <div class="content">
+          <h2>Synthwave Dreams</h2>
+        </div>
+      </article>
+
+      <!-- Box 3 -->
+      <article class="box" onclick="openPlayer(this)"
+        data-video="https://www.shutterstock.com/shutterstock/videos/3554189455/preview/stock-footage-cozy-bedroom-with-sleeping-cat-cartoon-animation-bed-night-lo-fi-music-k-video-motion-graphic.webm"
+        tabindex="0"
+        role="button"
+        aria-label="Play video - Cozy bedroom with cat">
+        <video autoplay muted loop playsinline class="bg-video" aria-hidden="true">
+          <source src="https://www.shutterstock.com/shutterstock/videos/3554189455/preview/stock-footage-cozy-bedroom-with-sleeping-cat-cartoon-animation-bed-night-lo-fi-music-k-video-motion-graphic.webm">
+        </video>
+        <div class="content">
+          <h2>Cozy Night</h2>
+        </div>
+      </article>
+
+      <!-- Box 4 -->
+      <article class="box" onclick="openPlayer(this)"
+        data-video="https://www.shutterstock.com/shutterstock/videos/3413981979/preview/stock-footage-lofi-animation-seamless-loop-girl-on-the-train.webm"
+        tabindex="0"
+        role="button"
+        aria-label="Play video - Girl on train">
+        <video autoplay muted loop playsinline class="bg-video" aria-hidden="true">
+          <source src="https://www.shutterstock.com/shutterstock/videos/3413981979/preview/stock-footage-lofi-animation-seamless-loop-girl-on-the-train.webm">
+        </video>
+        <div class="content">
+          <h2>Train Journey</h2>
+        </div>
+      </article>
+
+      <!-- Box 5 -->
+      <article class="box" onclick="openPlayer(this)"
+        data-video="https://www.shutterstock.com/shutterstock/videos/3631040359/preview/stock-footage-lofi-boy-animated-screensaver-wallpaper.webm"
+        tabindex="0"
+        role="button"
+        aria-label="Play video - Lofi boy">
+        <video autoplay muted loop playsinline class="bg-video" aria-hidden="true">
+          <source src="https://www.shutterstock.com/shutterstock/videos/3631040359/preview/stock-footage-lofi-boy-animated-screensaver-wallpaper.webm">
+        </video>
+        <div class="content">
+          <h2>Study Session</h2>
+        </div>
+      </article>
+
+      <!-- Box 6 -->
+      <article class="box" onclick="openPlayer(this)"
+        data-video="https://www.shutterstock.com/shutterstock/videos/3747813197/preview/stock-footage-lofi-cute-cozy-couple-silhouette-at-sunset-symbolizing-love-and-romance-anime-style-illustration.webm"
+        tabindex="0"
+        role="button"
+        aria-label="Play video - Couple at sunset">
+        <video autoplay muted loop playsinline class="bg-video" aria-hidden="true">
+          <source src="https://www.shutterstock.com/shutterstock/videos/3747813197/preview/stock-footage-lofi-cute-cozy-couple-silhouette-at-sunset-symbolizing-love-and-romance-anime-style-illustration.webm">
+        </video>
+        <div class="content">
+          <h2>Sunset Romance</h2>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Overlay Player -->
+  <div id="overlay" onclick="overlayClick(event)" role="dialog" aria-modal="true" aria-label="Video player">
+    <div class="player">
+      <video id="modalVideo" loop playsinline muted controls></video>
+      <div class="player-controls">
+        <button onclick="fullscreen()" aria-label="Enter fullscreen">⛶ Fullscreen</button>
+        <button onclick="closePlayer()" aria-label="Close player">✕ Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById("overlay");
+    const modalVideo = document.getElementById("modalVideo");
+
+    function openPlayer(box) {
+      modalVideo.src = box.dataset.video;
+      overlay.style.display = "flex";
+      modalVideo.play();
+      overlay.focus();
+    }
+
+    function closePlayer() {
+      modalVideo.pause();
+      modalVideo.src = "";
+      overlay.style.display = "none";
+    }
+
+    function fullscreen() {
+      if (modalVideo.requestFullscreen) {
+        modalVideo.requestFullscreen();
+      } else if (modalVideo.webkitRequestFullscreen) {
+        modalVideo.webkitRequestFullscreen();
+      } else if (modalVideo.msRequestFullscreen) {
+        modalVideo.msRequestFullscreen();
+      }
+    }
+
+    function overlayClick(e) {
+      if (e.target.id === "overlay") closePlayer();
+    }
+
+    // Keyboard accessibility
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.style.display === 'flex') {
+        closePlayer();
+      }
+    });
+
+    // Add keyboard support for boxes
+    document.querySelectorAll('.box').forEach(box => {
+      box.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPlayer(this);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

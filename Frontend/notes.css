@@ -1,0 +1,224 @@
+/* ============================================
+   NOTES SECTION
+   ============================================ */
+#notes-section {
+  width: 100%;
+  max-width: 450px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 0 auto;
+}
+
+#notes-section h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 25px;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Notes Input Group */
+.notes-input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#noteInput {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid rgba(7, 153, 146, 0.5);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+#noteInput:focus {
+  border-color: #079992;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 3px rgba(7, 153, 146, 0.2);
+}
+
+#noteInput::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+#notes-section button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #38ada9, #079992);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(7, 153, 146, 0.3);
+}
+
+#notes-section button:hover,
+#notes-section button:focus {
+  background: linear-gradient(135deg, #079992, #056660);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(7, 153, 146, 0.4);
+}
+
+#notes-section button:active {
+  transform: translateY(0);
+}
+
+/* Notes List */
+#noteList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+#noteList::-webkit-scrollbar {
+  width: 8px;
+}
+
+#noteList::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+#noteList::-webkit-scrollbar-thumb {
+  background: rgba(7, 153, 146, 0.5);
+  border-radius: 10px;
+}
+
+#noteList::-webkit-scrollbar-thumb:hover {
+  background: rgba(7, 153, 146, 0.7);
+}
+
+#noteList li {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(5px);
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  word-wrap: break-word;
+}
+
+#noteList li:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#noteList li:last-child {
+  margin-bottom: 0;
+}
+
+/* Empty State */
+#noteList:empty::before {
+  content: "No notes yet. Add your first note!";
+  display: block;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 30px;
+  font-style: italic;
+}
+
+/* Hidden Class */
+.hidden {
+  display: none;
+}
+
+/* About Section */
+.about {
+  padding: 50px 20px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  margin: 30px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  color: #fff;
+}
+
+.about-text {
+  flex: 1;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+  #notes-section {
+    padding: 25px 20px;
+    max-width: 100%;
+  }
+
+  .notes-input-group {
+    flex-direction: column;
+  }
+
+  #notes-section button {
+    width: 100%;
+  }
+
+  .about {
+    padding: 30px 15px;
+    margin: 20px 10px;
+  }
+
+  .about-container {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  #notes-section {
+    padding: 20px 15px;
+  }
+
+  #notes-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  #noteInput {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+
+  #notes-section button {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+
+  #noteList li {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+}

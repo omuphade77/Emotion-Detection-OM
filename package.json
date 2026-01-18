@@ -1,0 +1,16 @@
+{
+  "name": "emotion-detection",
+  "version": "1.0.0",
+  "description": "Emotion Detection using CNN and Web Interface",
+  "main": "index.js",
+  "scripts": {
+    "start": "http-server Frontend -p 8080",
+    "dev": "http-server Frontend -p 8080 -c-1"
+  },
+  "keywords": ["emotion", "detection", "cnn", "machine-learning"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

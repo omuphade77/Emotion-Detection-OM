@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lofi Studio - Creative space for animations and visual storytelling">
+  <title>Lofi Studio - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <ul class="navbar-menu">
+        <li><a class="navbar-link" href="index.html" aria-current="page">HOME</a></li>
+        <li><a class="navbar-link" href="studio.html">STUDIO</a></li>
+        <li><a class="navbar-link" href="notes.html">NOTES</a></li>
+        <li><a class="navbar-link" href="todo.html">TO-DO</a></li>
+        <li><a class="navbar-link" href="camera/camera.html">CAMERA</a></li>
+        <li class="nav-contact">
+          <a class="contact-btn" href="contact.html">
+            <span class="contact-text">CONTACT</span>
+            <span class="contact-divider"></span>
+            <span class="contact-arrow">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Background Video -->
+  <div class="bg-video-wrapper" aria-hidden="true">
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="https://www.shutterstock.com/shutterstock/videos/3572011853/preview/stock-footage-this-stock-motion-video-shows-a-synthwave-style-background-of-landscape-with-palm-trees-and-endless.webm" type="video/webm">
+    </video>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <a href="https://lofigirl.com/_next/image?url=https%3A%2F%2Fadmin.lofigirl.com%2Fuploads%2FNew_Year_Web_Responsive_fea14ad35e.png&w=3840&q=75" target="_blank" rel="noopener noreferrer" class="hero-link">
+      <div class="hero-overlay">
+        <h1>Lofi Studio</h1>
+        <h3><p><strong>Scroll to explore</strong></p></h3>
+      </div>
+    </a>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="about-container">
+      <div class="about-text">
+        <h2 class="visually-hidden">About Lofi Studio</h2>
+        <p>
+          <em>
+            Lofi Studio was founded in 2022 and first gained recognition through its
+            animations for Lofi Girl compilations and her iconic 24/7 livestream.
+          </em>
+        </p>
+        <p>
+          <em>
+            Since then, the studio has grown into a creative space known for its
+            strong visual storytelling and artistic versatility, working on
+            everything from indie releases to collaborations with Disney,
+            Psyonix, and more...
+          </em>
+        </p>
+      </div>
+
+      <div class="about-image">
+        <img src="https://lofistudio.com/_next/image?url=https%3A%2F%2Fadmin.lofistudio.com%2Fuploads%2FLofigirl_website_B_004_e475c30eb9.png&w=3840&q=75" alt="Lofi Girl artist illustration" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Chat Button -->
+  <button class="open-chat-button" onclick="toggleChat()" aria-label="Open chat">
+    Chat with Us
+  </button>
+
+  <!-- Chat Container -->
+  <div class="chat-container" role="dialog" aria-labelledby="chat-header-title">
+    <div class="chat-header">
+      <h3 id="chat-header-title">Chat With Us</h3>
+      <button onclick="toggleChat()" aria-label="Close chat">
+        <strong><em>Close</em></strong>
+      </button>
+    </div>
+    <div class="chat-messages" role="log" aria-live="polite"></div>
+    <div class="chat-input">
+      <input type="text" placeholder="Type your message..." id="chatInput" aria-label="Chat message">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-left">
+      <h2 class="logo">🎧 LOFI<span>music</span></h2>
+      <ul class="footer-links">
+        <li><a href="termsofservice.html">Terms of Service</a></li>
+        <li><a href="privacypolicy.html">Privacy Policy</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-socials">
+      <div class="social-card" onclick="zoomIcon(this)" role="button" tabindex="0" aria-label="Instagram">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        <span>INSTAGRAM</span>
+      </div>
+      <div class="social-card" onclick="zoomIcon(this)" role="button" tabindex="0" aria-label="YouTube">
+        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+        <span>YOUTUBE</span>
+      </div>
+      <div class="social-card" onclick="zoomIcon(this)" role="button" tabindex="0" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+        <span>TIKTOK</span>
+      </div>
+      <div class="social-card" onclick="zoomIcon(this)" role="button" tabindex="0" aria-label="Reddit">
+        <i class="fa-brands fa-reddit" aria-hidden="true"></i>
+        <span>REDDIT</span>
+      </div>
+      <div class="social-card" onclick="zoomIcon(this)" role="button" tabindex="0" aria-label="Discord">
+        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+        <span>DISCORD</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="copyright">
+    © 2026 Lofi Music Studio, Inc. All rights reserved.
+  </div>
+
+  <script src="footer.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
