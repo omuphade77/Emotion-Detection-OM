@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Notes History</title>
+  </head>
+  <body>
+    <h1>Notes History</h1>
+
+    <ul id="historyList"></ul>
+
+    <script>
+      async function loadHistory() {
+        const response = await fetch("http://localhost:5000/notes");
+        const data = await response.json();
+
+        const historyList = document.getElementById("historyList");
+        historyList.innerHTML = "";
+
+        data.notes.forEach((note) => {
+          let li = document.createElement("li");
+          li.innerHTML = `
+  ${note.content} 
+  <button onclick="deleteNote('${note._id}')">Delete</button>
+`;
+
+          historyList.appendChild(li);
+        });
+      }
+async function deleteNote(id) {
+    await fetch(`http://localhost:5000/notes/${id}`, {
+        method: "DELETE"
+    });
+
+    loadHistory(); // list refresh
+}
+
+      // Load history on page load
+      window.onload = loadHistory;
+    </script>
+  </body>
+</html>

@@ -54,3 +54,7 @@ yarn-error.log
 # Temporary files
 *.tmp
 tempCodeRunnerFile.py
+# Notes folder data
+Database/Notes/data/
+Database/Notes/*.json
+Database/Notes/node_modules/
